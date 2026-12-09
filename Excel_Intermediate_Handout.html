@@ -1,0 +1,522 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Excel intermediate handout</title><style>body{max-width:720px;margin:24px auto;padding:0 16px}
+.hd{--t1:var(--text-primary,#1f1f1d);--t2:var(--text-secondary,#5f5e5a);--s1:var(--surface-1,#f6f5f1);--s2:var(--surface-2,#fff);--bd:var(--border-strong,#c9c7bf);--gb:var(--bg-success,#EAF3DE);--gt:var(--text-success,#27500A);--yb:var(--bg-warning,#FAEEDA);--yt:var(--text-warning,#633806);--rb:var(--bg-danger,#FCEBEB);--rt:var(--text-danger,#791F1F);color:var(--t1);font-family:var(--font-sans,Arial,sans-serif);font-size:14px;line-height:1.6}
+.hd h1{font-size:22px;font-weight:500;margin:2px 0}
+.hd h2{font-size:18px;font-weight:500;margin:1.75rem 0 .5rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hd h2 span{background:var(--gb);color:var(--gt);border-radius:6px;font-size:13px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center}
+.hd .ver{font-style:normal;background:var(--s1);color:var(--t2);border:0.5px solid var(--bd);border-radius:999px;padding:0 8px;font-size:11px;font-weight:400}
+.hd p{margin:.35rem 0}.hd b,.hd th{font-weight:500}.hd ol{margin:.35rem 0;padding-left:1.4rem}.hd li{margin:2px 0}
+.hd table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.5rem 0;font-size:13px}
+.hd th,.hd td{border:0.5px solid var(--bd);padding:4px 8px;text-align:left;vertical-align:top}
+.hd th{background:var(--s1)}
+.hd code,.hd kbd{font-family:var(--font-mono,monospace);font-size:12px;background:var(--s1);border:0.5px solid var(--bd);padding:0 5px;border-radius:4px;overflow-wrap:anywhere}
+.hd .er{background:var(--rb);color:var(--rt);border-color:transparent}
+.hd .tip{background:var(--yb);color:var(--yt);border-radius:8px;padding:8px 12px;margin:.6rem 0;font-size:13px}
+.hd .ok{background:var(--gb);color:var(--gt);border-radius:8px;padding:8px 12px;margin:.6rem 0;font-size:13px}
+.hd .card{border:0.5px solid var(--bd);border-radius:12px;padding:10px 14px}
+.hd .lab{font-size:12px;color:var(--t2);margin:.7rem 0 2px}
+.hd .part{margin-top:1.5rem;padding:6px 12px;border-radius:8px;background:var(--s1);font-size:13px;font-weight:500;color:var(--t2)}
+.hd .xg{width:auto}.hd .xg th,.hd .xg td{text-align:center;padding:2px 8px;font-size:12px;background:var(--s2);vertical-align:middle}
+.hd .xg th{background:var(--s1);color:var(--t2);font-weight:400}.hd .xg td{text-align:right}.hd .xg .l{text-align:left}
+.hd .ln{display:inline-block;width:150px;border-bottom:0.5px solid var(--t2);margin-left:6px}
+.hd section{break-inside:avoid}.hd .pb{break-before:page}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@page{size:A4;margin:12mm}
+@media print{.noprint{display:none!important}.hd{--t1:#1f1f1d;--t2:#5f5e5a;--s1:#f1efe8;--s2:#fff;--bd:#b4b2a9;--gb:#EAF3DE;--gt:#27500A;--yb:#FAEEDA;--yt:#633806;--rb:#FCEBEB;--rt:#791F1F;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="hd" id="hd">
+<div style="border-bottom:2px solid #639922;padding-bottom:8px">
+<div style="font-size:12px;color:var(--t2)">Study material · Intermediate level</div>
+<h1>Microsoft Excel: intermediate skills</h1>
+<div style="font-size:13px;color:var(--t2)">A hands-on workbook you can follow on your own, step by step</div>
+</div>
+<p style="font-size:13px;color:var(--t2);margin-top:12px">Name: ________________________ &nbsp;&nbsp; Class: ____________ &nbsp;&nbsp; Date: ____________</p>
+
+<div class="card" style="margin-top:10px">
+<div style="font-size:13px;font-weight:500;margin-bottom:4px">How to use this handout</div>
+<ol style="font-size:13px">
+<li>Start with the setup. You will type a small practice file once and use it in every lesson.</li>
+<li>Do the lessons in order. Each lesson uses what you built in the one before.</li>
+<li>Type the grey formula boxes exactly as shown, in the cell named.</li>
+<li>Green "You should see" boxes show the right answers, so you can check your own work.</li>
+<li>Column P on any sheet is your practice area for "Try it" formulas.</li>
+<li>Save after every lesson (Ctrl + S).</li>
+</ol>
+<p style="font-size:12px;color:var(--t2)">Written for Excel for Windows (Microsoft 365, or Excel 2016 and later). Items marked <em class="ver">2019+</em> or <em class="ver">2021+</em> need Excel 2019, Excel 2021, or Microsoft 365. Older Excel shows #NAME? for these, so use the alternative given.</p>
+</div>
+
+<div class="card" style="margin-top:10px">
+<div style="font-size:13px;font-weight:500;margin-bottom:4px">In this handout</div>
+<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;font-size:13px;color:var(--t2)">
+<div>Setup: build the practice file</div><div>1. VLOOKUP</div><div>2. XLOOKUP, INDEX and MATCH</div><div>3. IFERROR</div><div>4. AND, OR, nested IF, IFS</div><div>5. SUMIF, COUNTIF and friends</div><div>6. Text functions</div><div>7. Date functions</div>
+<div>8. Cleaning tools</div><div>9. Excel Tables</div><div>10. Named ranges</div><div>11. Data validation</div><div>12. Conditional formatting</div><div>13. Multi-level sort and filters</div><div>14. PivotTables and slicers</div><div>15. PivotCharts, combo charts, sparklines</div>
+<div>16. Goal Seek</div><div>17. Protecting and printing</div><div>Final project</div><div>Fixing common problems</div><div>Keyboard shortcuts</div><div>Quick quiz</div><div>Answer key</div>
+</div></div>
+
+<section class="pb">
+<h2>Setup: build the practice file</h2>
+<ol>
+<li>Open a blank workbook and save it as Intermediate_Practice.xlsx.</li>
+<li>Double-click the Sheet1 tab and rename it Sales. Click + twice to add two sheets, and rename them Products and Staff.</li>
+<li>Type the three tables below into the exact cells shown. Type dates like 05-Jan-2026. Excel may show them as 05-Jan-26, which is fine.</li>
+</ol>
+<div class="lab">Products sheet</div>
+<table class="xg" style="width:300px"><tbody><tr><th style="width:30px"></th><th>A</th><th>B</th><th>C</th></tr>
+<tr><th>1</th><td class="l">Code</td><td class="l">Product</td><td class="l">Price</td></tr>
+<tr><th>2</th><td class="l">P01</td><td class="l">Pen</td><td>20</td></tr>
+<tr><th>3</th><td class="l">P02</td><td class="l">Notebook</td><td>60</td></tr>
+<tr><th>4</th><td class="l">P03</td><td class="l">Bag</td><td>500</td></tr>
+<tr><th>5</th><td class="l">P04</td><td class="l">Bottle</td><td>150</td></tr></tbody></table>
+<div class="lab">Sales sheet (leave columns F to I empty for now)</div>
+<table class="xg" style="width:480px"><tbody><tr><th style="width:30px"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<tr><th>1</th><td class="l">Date</td><td class="l">Region</td><td class="l">Salesperson</td><td class="l">Code</td><td class="l">Qty</td></tr>
+<tr><th>2</th><td>05-Jan-26</td><td class="l">North</td><td class="l">Asha</td><td class="l">P01</td><td>50</td></tr>
+<tr><th>3</th><td>12-Jan-26</td><td class="l">South</td><td class="l">Ben</td><td class="l">P03</td><td>4</td></tr>
+<tr><th>4</th><td>20-Jan-26</td><td class="l">East</td><td class="l">Chen</td><td class="l">P02</td><td>30</td></tr>
+<tr><th>5</th><td>28-Jan-26</td><td class="l">North</td><td class="l">Asha</td><td class="l">P04</td><td>10</td></tr>
+<tr><th>6</th><td>03-Feb-26</td><td class="l">South</td><td class="l">Ben</td><td class="l">P01</td><td>40</td></tr>
+<tr><th>7</th><td>10-Feb-26</td><td class="l">East</td><td class="l">Chen</td><td class="l">P03</td><td>3</td></tr>
+<tr><th>8</th><td>18-Feb-26</td><td class="l">North</td><td class="l">Dev</td><td class="l">P02</td><td>25</td></tr>
+<tr><th>9</th><td>25-Feb-26</td><td class="l">South</td><td class="l">Ben</td><td class="l">P04</td><td>12</td></tr>
+<tr><th>10</th><td>04-Mar-26</td><td class="l">East</td><td class="l">Dev</td><td class="l">P01</td><td>60</td></tr>
+<tr><th>11</th><td>15-Mar-26</td><td class="l">North</td><td class="l">Asha</td><td class="l">P03</td><td>5</td></tr></tbody></table>
+<div class="lab">Staff sheet (· means one space: type the spaces on purpose, lesson 6 cleans them)</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+<table class="xg" style="width:440px;margin:0"><tbody><tr><th style="width:30px"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><th>1</th><td class="l">Name</td><td class="l">Staff ID</td><td class="l">Birth date</td><td class="l">Join date</td></tr>
+<tr><th>2</th><td class="l">··asha RAO·</td><td class="l">NOR-1021</td><td>14-Mar-98</td><td>01-Jun-20</td></tr>
+<tr><th>3</th><td class="l">ben thomas</td><td class="l">SOU-1045</td><td>02-Nov-95</td><td>15-Jan-19</td></tr>
+<tr><th>4</th><td class="l">CHEN li</td><td class="l">EAS-1078</td><td>23-Jul-00</td><td>10-Aug-22</td></tr>
+<tr><th>5</th><td class="l">dev··sharma</td><td class="l">NOR-1102</td><td>30-Sep-97</td><td>05-Mar-21</td></tr></tbody></table>
+<table class="xg" style="width:200px;margin:0"><tbody><tr><th style="width:30px"></th><th>N</th><th>O</th></tr><tr><th>1</th><td class="l">Report date</td><td>31-Dec-26</td></tr></tbody></table>
+</div>
+<div class="tip">Type the birth and join dates with four-digit years, for example 14-Mar-1998, so Excel doesn't guess the century wrongly.</div>
+</section>
+
+<div class="part pb">Part 1 · Smarter formulas</div>
+<section>
+<h2><span>1</span>VLOOKUP: find a value in another table</h2>
+<p>VLOOKUP looks for a value in the first column of a table and brings back a value from another column in the same row. Here, it finds each product code on the Products sheet and brings back its name and price.</p>
+<table><tbody><tr><th style="width:42%">Part of =VLOOKUP(D2, Products!$A$2:$C$5, 2, FALSE)</th><th>Meaning</th></tr>
+<tr><td>D2</td><td>What to find (the code)</td></tr>
+<tr><td>Products!$A$2:$C$5</td><td>Where to look. The $ signs lock it so it doesn't move when copied.</td></tr>
+<tr><td>2</td><td>Which column to bring back (column 2 = Product)</td></tr>
+<tr><td>FALSE</td><td>Exact match only. Always use FALSE for codes and names.</td></tr></tbody></table>
+<ol>
+<li>On Sales, type headings: F1 Product, G1 Price, H1 Amount.</li>
+<li>In F2 type <code>=VLOOKUP(D2,Products!$A$2:$C$5,2,FALSE)</code></li>
+<li>In G2 type <code>=VLOOKUP(D2,Products!$A$2:$C$5,3,FALSE)</code></li>
+<li>In H2 type <code>=E2*G2</code></li>
+<li>Select F2:H2 and double-click the fill handle to copy down to row 11.</li>
+</ol>
+<div class="lab">You should see</div>
+<table class="xg" style="width:420px"><tbody><tr><th style="width:30px"></th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+<tr><th>2</th><td class="l">P01</td><td>50</td><td class="l">Pen</td><td>20</td><td>1000</td></tr>
+<tr><th>3</th><td class="l">P03</td><td>4</td><td class="l">Bag</td><td>500</td><td>2000</td></tr>
+<tr><th>4</th><td class="l">P02</td><td>30</td><td class="l">Notebook</td><td>60</td><td>1800</td></tr>
+<tr><th>5</th><td class="l">P04</td><td>10</td><td class="l">Bottle</td><td>150</td><td>1500</td></tr>
+<tr><th>6</th><td class="l">P01</td><td>40</td><td class="l">Pen</td><td>20</td><td>800</td></tr>
+<tr><th>7</th><td class="l">P03</td><td>3</td><td class="l">Bag</td><td>500</td><td>1500</td></tr>
+<tr><th>8</th><td class="l">P02</td><td>25</td><td class="l">Notebook</td><td>60</td><td>1500</td></tr>
+<tr><th>9</th><td class="l">P04</td><td>12</td><td class="l">Bottle</td><td>150</td><td>1800</td></tr>
+<tr><th>10</th><td class="l">P01</td><td>60</td><td class="l">Pen</td><td>20</td><td>1200</td></tr>
+<tr><th>11</th><td class="l">P03</td><td>5</td><td class="l">Bag</td><td>500</td><td>2500</td></tr></tbody></table>
+<div class="ok">Check: select H2:H11 and look at the status bar at the bottom. Sum should be 15600.</div>
+<div class="tip">Instead of typing Products!$A$2:$C$5, you can click the Products tab, drag over A2:C5, and press F4 to add the $ signs.</div>
+</section>
+
+<section>
+<h2><span>2</span>XLOOKUP, INDEX and MATCH <em class="ver">XLOOKUP: 2021+</em></h2>
+<p>XLOOKUP is the newer, simpler lookup. You give it the column to search and the column to bring back. It can look to the left, and it has a built-in "not found" message. INDEX + MATCH does the same job and works in every version.</p>
+<table><tbody><tr><th style="width:10%">Cell</th><th>Try it on the Sales sheet</th><th style="width:18%">Answer</th></tr>
+<tr><td>P2</td><td><code>=XLOOKUP(D2,Products!$A$2:$A$5,Products!$C$2:$C$5)</code></td><td>20</td></tr>
+<tr><td>P3</td><td><code>=XLOOKUP("Bag",Products!$B$2:$B$5,Products!$A$2:$A$5)</code> looks left, which VLOOKUP can't do</td><td>P03</td></tr>
+<tr><td>P4</td><td><code>=XLOOKUP("P09",Products!$A$2:$A$5,Products!$C$2:$C$5,"Not found")</code></td><td>Not found</td></tr>
+<tr><td>P5</td><td><code>=MATCH("P03",Products!$A$2:$A$5,0)</code> finds the position in the list</td><td>3</td></tr>
+<tr><td>P6</td><td><code>=INDEX(Products!$C$2:$C$5,3)</code> brings back item 3 of the list</td><td>500</td></tr>
+<tr><td>P7</td><td><code>=INDEX(Products!$C$2:$C$5,MATCH(D2,Products!$A$2:$A$5,0))</code> both together</td><td>20</td></tr></tbody></table>
+<div class="tip">If XLOOKUP shows #NAME?, your Excel doesn't have it. Use INDEX + MATCH instead. The 0 in MATCH means exact match.</div>
+</section>
+
+<section>
+<h2><span>3</span>IFERROR: replace errors with your own message</h2>
+<p>When a lookup can't find a value, it shows #N/A. IFERROR shows your own value instead.</p>
+<ol>
+<li>Change D5 to P09 (a code that doesn't exist). F5, G5 and H5 show #N/A.</li>
+<li>Change F2 to <code>=IFERROR(VLOOKUP(D2,Products!$A$2:$C$5,2,FALSE),"Check code")</code></li>
+<li>Change G2 to <code>=IFERROR(VLOOKUP(D2,Products!$A$2:$C$5,3,FALSE),0)</code></li>
+<li>Select F2:G2 and double-click the fill handle to copy down.</li>
+</ol>
+<div class="ok">You should see: F5 shows Check code, G5 shows 0, and H5 shows 0.</div>
+<ol start="5"><li>Change D5 back to P04. Row 5 shows Bottle, 150, 1500 again.</li></ol>
+<div class="tip">Use IFERROR to tidy up results, not to hide mistakes you should fix.</div>
+</section>
+
+<section>
+<h2><span>4</span>AND, OR, nested IF and IFS <em class="ver">IFS: 2019+</em></h2>
+<table><tbody><tr><th style="width:22%">Function</th><th>What it does</th></tr>
+<tr><td>AND(test1, test2)</td><td>TRUE only if every test is true</td></tr>
+<tr><td>OR(test1, test2)</td><td>TRUE if at least one test is true</td></tr>
+<tr><td>Nested IF</td><td>An IF inside another IF, to get more than two answers</td></tr>
+<tr><td>IFS</td><td>Several tests in order. The first true test wins.</td></tr></tbody></table>
+<table><tbody><tr><th style="width:10%">Cell</th><th>Try it on the Sales sheet</th><th style="width:20%">Answer</th></tr>
+<tr><td>P9</td><td><code>=IF(AND(B5="North",H5&gt;=1500),"Bonus","No")</code></td><td>Bonus</td></tr>
+<tr><td>P10</td><td><code>=IF(OR(E5&gt;=30,H5&gt;=2000),"Free delivery","Paid")</code></td><td>Paid</td></tr>
+<tr><td>P11</td><td><code>=IF(OR(E2&gt;=30,H2&gt;=2000),"Free delivery","Paid")</code></td><td>Free delivery</td></tr></tbody></table>
+<p><b>Add a rating to every sale</b></p>
+<ol>
+<li>In I1 type Rating.</li>
+<li>In I2 type <code>=IFS(H2&gt;=2000,"A",H2&gt;=1500,"B",TRUE,"C")</code><br><span style="font-size:13px;color:var(--t2)">Older Excel: <code>=IF(H2&gt;=2000,"A",IF(H2&gt;=1500,"B","C"))</code></span></li>
+<li>Copy I2 down to I11.</li>
+</ol>
+<div class="ok">You should see, from I2 to I11: C, A, B, B, C, B, B, B, C, A. That's 2 A, 5 B and 3 C.</div>
+<div class="tip">Order matters. Excel stops at the first true test, so start with the highest value. TRUE at the end means "everything else".</div>
+</section>
+
+<section>
+<h2><span>5</span>SUMIF, SUMIFS, COUNTIF, COUNTIFS, AVERAGEIF</h2>
+<table><tbody><tr><th style="width:44%">Function</th><th>What it does</th></tr>
+<tr><td>SUMIF(range, condition, sum_range)</td><td>Adds numbers that match one condition</td></tr>
+<tr><td>SUMIFS(sum_range, range1, cond1, range2, cond2)</td><td>Adds numbers that match several conditions</td></tr>
+<tr><td>COUNTIF / COUNTIFS</td><td>Counts rows that match one or several conditions</td></tr>
+<tr><td>AVERAGEIF(range, condition, average_range)</td><td>Averages numbers that match a condition</td></tr></tbody></table>
+<ol>
+<li>On Sales, type K1 Region, L1 Total sales, M1 No. of sales, N1 Average sale. Then K2 North, K3 South, K4 East.</li>
+<li>In L2 type <code>=SUMIF($B$2:$B$11,K2,$H$2:$H$11)</code></li>
+<li>In M2 type <code>=COUNTIF($B$2:$B$11,K2)</code></li>
+<li>In N2 type <code>=AVERAGEIF($B$2:$B$11,K2,$H$2:$H$11)</code></li>
+<li>Select L2:N2 and drag the fill handle down to row 4. Then type K6 Grand total and in L6 <code>=SUM(H2:H11)</code></li>
+<li>Type these labels in K8, K9, K10 and the formulas next to them in L8, L9, L10:</li>
+</ol>
+<table><tbody><tr><th style="width:28%">Label</th><th>Formula</th><th style="width:12%">Answer</th></tr>
+<tr><td>North bag sales</td><td><code>=SUMIFS(H2:H11,B2:B11,"North",F2:F11,"Bag")</code></td><td>2500</td></tr>
+<tr><td>Ben sales over 1500</td><td><code>=COUNTIFS(C2:C11,"Ben",H2:H11,"&gt;1500")</code></td><td>2</td></tr>
+<tr><td>Sales of 2000 or more</td><td><code>=SUMIF(H2:H11,"&gt;=2000")</code></td><td>4500</td></tr></tbody></table>
+<div class="lab">You should see</div>
+<table class="xg" style="width:420px"><tbody><tr><th style="width:30px"></th><th>K</th><th>L</th><th>M</th><th>N</th></tr>
+<tr><th>2</th><td class="l">North</td><td>6500</td><td>4</td><td>1625</td></tr>
+<tr><th>3</th><td class="l">South</td><td>4600</td><td>3</td><td>1533.33</td></tr>
+<tr><th>4</th><td class="l">East</td><td>4500</td><td>3</td><td>1500</td></tr>
+<tr><th>6</th><td class="l">Grand total</td><td>15600</td><td></td><td></td></tr></tbody></table>
+<div class="tip">Conditions with signs go inside quotes: "&gt;1500", "&lt;&gt;South". Watch the order: in SUMIF the sum range comes last, in SUMIFS it comes first.</div>
+</section>
+
+<div class="part pb">Part 2 · Working with text and dates</div>
+<section>
+<h2><span>6</span>Text functions (Staff sheet)</h2>
+<table><tbody><tr><th style="width:26%">Function</th><th>What it does</th></tr>
+<tr><td>TRIM</td><td>Removes extra spaces (keeps one space between words)</td></tr>
+<tr><td>PROPER, UPPER, LOWER</td><td>Capital first letters, all capitals, all small letters</td></tr>
+<tr><td>LEFT, RIGHT, MID</td><td>Takes characters from the start, the end, or the middle</td></tr>
+<tr><td>FIND, LEN</td><td>Finds the position of a character, counts characters</td></tr>
+<tr><td>&amp;, CONCAT, TEXTJOIN</td><td>Joins text together</td></tr>
+<tr><td>TEXT</td><td>Shows a number or date in a chosen format</td></tr></tbody></table>
+<ol>
+<li>E1 Clean name. In E2 type <code>=PROPER(TRIM(A2))</code></li>
+<li>F1 First name. In F2 type <code>=LEFT(E2,FIND(" ",E2)-1)</code></li>
+<li>G1 Code. In G2 type <code>=LEFT(B2,3)</code></li>
+<li>H1 Email. In H2 type <code>=LOWER(F2)&amp;"@shop.com"</code></li>
+<li>Select E2:H2 and copy down to row 5.</li>
+</ol>
+<div class="lab">You should see</div>
+<table class="xg" style="width:460px"><tbody><tr><th style="width:30px"></th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+<tr><th>2</th><td class="l">Asha Rao</td><td class="l">Asha</td><td class="l">NOR</td><td class="l">asha@shop.com</td></tr>
+<tr><th>3</th><td class="l">Ben Thomas</td><td class="l">Ben</td><td class="l">SOU</td><td class="l">ben@shop.com</td></tr>
+<tr><th>4</th><td class="l">Chen Li</td><td class="l">Chen</td><td class="l">EAS</td><td class="l">chen@shop.com</td></tr>
+<tr><th>5</th><td class="l">Dev Sharma</td><td class="l">Dev</td><td class="l">NOR</td><td class="l">dev@shop.com</td></tr></tbody></table>
+<table><tbody><tr><th style="width:10%">Cell</th><th>Try it on the Staff sheet</th><th style="width:24%">Answer</th></tr>
+<tr><td>P2</td><td><code>=LEN(A2)</code></td><td>11</td></tr>
+<tr><td>P3</td><td><code>=LEN(E2)</code> TRIM removed 3 spaces</td><td>8</td></tr>
+<tr><td>P4</td><td><code>=RIGHT(B2,4)</code></td><td>1021</td></tr>
+<tr><td>P5</td><td><code>=MID(B2,5,2)</code> 2 characters, starting at character 5</td><td>10</td></tr>
+<tr><td>P6</td><td><code>=CONCAT(F2," (",G2,")")</code> <em class="ver">2019+</em></td><td>Asha (NOR)</td></tr>
+<tr><td>P7</td><td><code>=TEXTJOIN(", ",TRUE,F2:F5)</code> <em class="ver">2019+</em></td><td>Asha, Ben, Chen, Dev</td></tr>
+<tr><td>P8</td><td><code>=TEXT(D2,"mmmm yyyy")</code></td><td>June 2020</td></tr></tbody></table>
+<div class="tip">How the first-name formula works: FIND(" ",E2) finds the space at position 5. LEFT then takes 5 − 1 = 4 characters: Asha.</div>
+</section>
+
+<section>
+<h2><span>7</span>Date functions (Staff sheet)</h2>
+<p>Excel stores every date as a number (1-Jan-1900 is 1), so it can add and subtract dates. We use the fixed report date in O1 so everyone gets the same answers.</p>
+<ol>
+<li>I1 Age. In I2 type <code>=DATEDIF(C2,$O$1,"Y")</code></li>
+<li>J1 Years of service. In J2 type <code>=DATEDIF(D2,$O$1,"Y")</code></li>
+<li>K1 Probation ends. In K2 type <code>=EDATE(D2,6)</code> (6 months after joining)</li>
+<li>Copy I2:K2 down to row 5. If column K shows numbers like 44166, select K2:K5 → Home → Number Format → Short Date.</li>
+</ol>
+<div class="lab">You should see</div>
+<table class="xg" style="width:360px"><tbody><tr><th style="width:30px"></th><th>I</th><th>J</th><th>K</th></tr>
+<tr><th>2</th><td>28</td><td>6</td><td>01-Dec-2020</td></tr>
+<tr><th>3</th><td>31</td><td>7</td><td>15-Jul-2019</td></tr>
+<tr><th>4</th><td>26</td><td>4</td><td>10-Feb-2023</td></tr>
+<tr><th>5</th><td>29</td><td>5</td><td>05-Sep-2021</td></tr></tbody></table>
+<table><tbody><tr><th style="width:10%">Cell</th><th>Try it on the Staff sheet</th><th style="width:28%">Answer</th></tr>
+<tr><td>P10</td><td><code>=EOMONTH(D2,0)</code> last day of the joining month</td><td>30-Jun-2020 (format as date)</td></tr>
+<tr><td>P11</td><td><code>=NETWORKDAYS(DATE(2026,1,1),DATE(2026,1,31))</code> Mon–Fri days</td><td>22</td></tr>
+<tr><td>P12</td><td><code>=TEXT(C2,"dddd")</code> the day Asha was born</td><td>Saturday</td></tr>
+<tr><td>P13</td><td><code>=TODAY()</code></td><td>Today's date</td></tr></tbody></table>
+<div class="tip">DATEDIF doesn't appear in Excel's suggestions while you type, but it works. "Y" = full years, "M" = full months, "D" = days. Always put the earlier date first. In real work, use TODAY() instead of a fixed report date.</div>
+</section>
+
+<section>
+<h2><span>8</span>Cleaning tools: Remove Duplicates, Paste Values, Text to Columns, Flash Fill</h2>
+<p><b>Remove Duplicates: keep one of each</b></p>
+<ol>
+<li>Add a new sheet and name it Lists.</li>
+<li>On Sales, select C1:C11 and copy (Ctrl + C). On Lists, click A1 and paste (Ctrl + V).</li>
+<li>With A1:A11 selected: Data tab → Remove Duplicates → keep "My data has headers" ticked → OK.</li>
+</ol>
+<div class="ok">You should see a message: 6 duplicate values removed, 4 unique values remain. A2:A5 now show Asha, Ben, Chen, Dev.</div>
+<p><b>Paste Values and Text to Columns: split names into two columns</b></p>
+<ol start="4">
+<li>On Staff, copy E2:E5. On Lists, right-click C2 → Paste Options → Values (the 123 icon). This pastes the results, not the formulas.</li>
+<li>With C2:C5 still selected: Data tab → Text to Columns → Delimited → Next → tick Space → Finish.</li>
+</ol>
+<div class="ok">You should see first names in C2:C5 (Asha, Ben, Chen, Dev) and last names in D2:D5 (Rao, Thomas, Li, Sharma).</div>
+<p><b>Flash Fill: Excel copies your pattern</b></p>
+<ol start="6">
+<li>On Staff, type Last name in L1 and Rao in L2.</li>
+<li>Click L3 and press Ctrl + E.</li>
+</ol>
+<div class="ok">You should see L3:L5 fill with Thomas, Li, Sharma.</div>
+<div class="tip">Text to Columns writes over cells to its right, so make sure they are empty first. If Flash Fill guesses wrong, type one more example and press Ctrl + E again. Flash Fill results are plain values, so they don't update if the names change.</div>
+</section>
+
+<div class="part pb">Part 3 · Organizing and checking data</div>
+<section>
+<h2><span>9</span>Excel Tables</h2>
+<p>A Table turns a plain range into a smart list. It gets filter buttons, banded rows, a total row, and formulas that copy themselves down.</p>
+<ol>
+<li>On Sales, click A1 and press Ctrl + T. Check the range is $A$1:$I$11 and "My table has headers" is ticked → OK.</li>
+<li>Table Design tab → Table Name box (far left) → type SalesTable → Enter.</li>
+<li>Table Design tab → tick Total Row. A total row appears in row 12.</li>
+<li>Click H12 → click its arrow → Sum. Do the same in E12.</li>
+<li>Try it: in Sales P15 type <code>=SUM(SalesTable[Amount])</code></li>
+</ol>
+<div class="ok">You should see: H12 = 15600, E12 = 239, and P15 = 15600. I12 may show 10 (a count), which is fine.</div>
+<div class="tip">SalesTable[Amount] is a structured reference: it uses the column name instead of H2:H11. When you add a row to a Table, formulas and formatting copy down by themselves. To go back to a normal range: Table Design → Convert to Range.</div>
+</section>
+
+<section>
+<h2><span>10</span>Named ranges</h2>
+<p>A name is a label for a cell or range. <code>=VLOOKUP(D2,PriceList,3,FALSE)</code> is easier to read than the long version, and names never move when copied, so you don't need $ signs.</p>
+<ol>
+<li>On Products, select A2:C5. Click the Name Box (left of the Formula Bar), type PriceList, and press Enter.</li>
+<li>On Staff, click O1. In the Name Box, type ReportDate and press Enter.</li>
+<li>Try it: in Sales P16 type <code>=VLOOKUP(D2,PriceList,3,FALSE)</code></li>
+<li>Try it: in Staff P15 type <code>=DATEDIF(C2,ReportDate,"Y")</code></li>
+<li>Open Formulas tab → Name Manager (Ctrl + F3) to see, edit or delete names.</li>
+</ol>
+<div class="ok">You should see: Sales P16 = 20 and Staff P15 = 28.</div>
+<div class="tip">Name rules: start with a letter, no spaces (use PriceList or Price_List), and don't use a name that looks like a cell address, such as AB12. Press F3 while typing a formula to pick a name from a list.</div>
+</section>
+
+<section>
+<h2><span>11</span>Data validation: drop-down lists and input rules</h2>
+<ol>
+<li>On Sales, select B2:B11. Data tab → Data Validation.</li>
+<li>Allow: List. Source: <code>North,South,East</code> → OK.</li>
+<li>Click B2: a drop-down arrow appears. Try typing West and press Enter.</li>
+<li>Select C2:C11 → Data Validation → Allow: List → Source: <code>=Lists!$A$2:$A$5</code> → OK.</li>
+<li>Select E2:E11 → Data Validation → Allow: Whole number → Data: between → Minimum 1, Maximum 100 → OK. Try typing 500 in E2.</li>
+</ol>
+<div class="ok">You should see an error message for West and for 500. Click Cancel to keep the old value. C2 now has a drop-down with Asha, Ben, Chen, Dev.</div>
+<div class="tip">In the Data Validation box, the Input Message tab shows a hint when someone selects the cell, and the Error Alert tab lets you write your own error text. Validation only checks new typing. To find old wrong entries: Data Validation arrow → Circle Invalid Data. Alt + Down Arrow opens a drop-down list.</div>
+</section>
+
+<section>
+<h2><span>12</span>Conditional formatting</h2>
+<ol>
+<li>Select H2:H11 → Home → Conditional Formatting → Highlight Cells Rules → Greater Than → type 1800 → Light Red Fill with Dark Red Text → OK.</li>
+<li>Select E2:E11 → Conditional Formatting → Data Bars → pick any color.</li>
+<li>Select L2:L4 → Conditional Formatting → Color Scales → Green - Yellow - Red.</li>
+<li>Rule with a formula: select A2:I11 → Conditional Formatting → New Rule → Use a formula to determine which cells to format → type <code>=$B2="South"</code> → Format → Fill → pick a light color → OK → OK.</li>
+</ol>
+<div class="ok">You should see: 2 red cells in H (2000 and 2500). The longest data bar is 60. North's total (6500) is green. The 3 South rows are colored across the whole row.</div>
+<div class="tip">The $ in $B2 locks the column, so every cell in a row checks column B of its own row. To change or delete rules: Conditional Formatting → Manage Rules, or Clear Rules.</div>
+</section>
+
+<section>
+<h2><span>13</span>Multi-level sort and custom filters</h2>
+<ol>
+<li>Click any cell in SalesTable. Data tab → Sort.</li>
+<li>Sort by Region, Order A to Z. Click Add Level. Then by Amount, Order Largest to Smallest → OK.</li>
+</ol>
+<div class="ok">You should see East first (1800, 1500, 1200), then North (2500, 1500, 1500, 1000), then South (2000, 1800, 800).</div>
+<ol start="3">
+<li>Click the filter arrow in the Amount heading → Number Filters → Greater Than Or Equal To → type 1500 → OK.</li>
+</ol>
+<div class="ok">You should see 7 rows, and the total row (H12) shows 12600. The total row adds only the rows you can see.</div>
+<ol start="4">
+<li>Click the arrow in the Date heading. Untick Select All, open 2026, tick only February → OK.</li>
+</ol>
+<div class="ok">Both filters now work together: 3 rows (1500, 1500, 1800), and H12 shows 4800.</div>
+<ol start="5"><li>Remove all filters: Data tab → Clear.</li></ol>
+<div class="tip">Filtered rows are only hidden, not deleted. On a normal range (not a Table), Ctrl + Shift + L turns the filter buttons on and off.</div>
+</section>
+
+<div class="part pb">Part 4 · Summarizing and presenting</div>
+<section>
+<h2><span>14</span>PivotTables and slicers</h2>
+<p>A PivotTable makes a summary report from a big list in a few clicks, without typing any formulas.</p>
+<ol>
+<li>Click any cell in SalesTable. Insert tab → PivotTable (if a menu appears, choose From Table/Range). Check it says SalesTable, choose New Worksheet → OK. Rename the new sheet Pivot.</li>
+<li>In the PivotTable Fields panel on the right, drag Region into Rows and Amount into Values.</li>
+</ol>
+<div class="ok">You should see: East 4500, North 6500, South 4600, Grand Total 15600.</div>
+<ol start="3"><li>Drag Product into Columns.</li></ol>
+<table class="xg" style="width:100%"><tbody><tr><th class="l">Region</th><th>Bag</th><th>Bottle</th><th>Notebook</th><th>Pen</th><th>Grand Total</th></tr>
+<tr><td class="l">East</td><td>1500</td><td></td><td>1800</td><td>1200</td><td>4500</td></tr>
+<tr><td class="l">North</td><td>2500</td><td>1500</td><td>1500</td><td>1000</td><td>6500</td></tr>
+<tr><td class="l">South</td><td>2000</td><td>1800</td><td></td><td>800</td><td>4600</td></tr>
+<tr><td class="l">Grand Total</td><td>6000</td><td>3300</td><td>3300</td><td>3000</td><td>15600</td></tr></tbody></table>
+<ol start="4">
+<li>Drag Product out of Columns, back to the field list.</li>
+<li>Click Sum of Amount (in the Values box) → Value Field Settings → Average → OK. You should see East 1500, North 1625, South 1533.33. Change it back to Sum.</li>
+<li>Click inside the PivotTable → PivotTable Analyze tab → Insert Slicer → tick Salesperson → OK. Click Asha on the slicer.</li>
+</ol>
+<div class="ok">You should see only North, with 5000. Click the Clear Filter button (top right of the slicer) to show everyone again.</div>
+<ol start="7"><li>Drag Region out of Rows and drag Date into Rows. If you see single dates, right-click any date → Group → Months → OK. Then drag Date out and Region back into Rows.</li></ol>
+<div class="ok">By month you should see: Jan 6300, Feb 5600, Mar 3700.</div>
+<div class="tip">PivotTables don't update by themselves. After changing the data, right-click the PivotTable → Refresh (or Data → Refresh All).</div>
+</section>
+
+<section>
+<h2><span>15</span>PivotCharts, combo charts and sparklines</h2>
+<p><b>PivotChart</b></p>
+<ol><li>Click inside the PivotTable → PivotTable Analyze tab → PivotChart → Clustered Column → OK.</li></ol>
+<div class="ok">You should see 3 columns, with North the tallest. Change the PivotTable and the chart changes too.</div>
+<p><b>Combo chart with two axes</b></p>
+<ol start="2">
+<li>On Sales, select K1:M4. Insert tab → Recommended Charts → All Charts tab → Combo.</li>
+<li>Set Total sales to Clustered Column. Set No. of sales to Line with Markers and tick Secondary Axis → OK.</li>
+</ol>
+<div class="ok">You should see columns for sales money (left axis) and a line for the number of sales (right axis, 3 to 4).</div>
+<p><b>Sparklines: tiny charts inside cells</b></p>
+<ol start="4">
+<li>Add a sheet named Trend and type this table:</li>
+</ol>
+<table class="xg" style="width:340px"><tbody><tr><th style="width:30px"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><th>1</th><td class="l">Region</td><td class="l">Jan</td><td class="l">Feb</td><td class="l">Mar</td></tr>
+<tr><th>2</th><td class="l">North</td><td>2500</td><td>1500</td><td>2500</td></tr>
+<tr><th>3</th><td class="l">South</td><td>2000</td><td>2600</td><td>0</td></tr>
+<tr><th>4</th><td class="l">East</td><td>1800</td><td>1500</td><td>1200</td></tr></tbody></table>
+<ol start="5">
+<li>Select E2:E4 → Insert tab → Sparklines → Line → Data Range: B2:D4 → OK.</li>
+<li>On the Sparkline tab, tick High Point and Markers.</li>
+</ol>
+<div class="ok">You should see a tiny line chart in E2, E3 and E4. South's line drops to 0 in March.</div>
+<div class="tip">The Trend table is the same as a PivotTable with Region in Rows, Date in Columns, and Amount in Values. Build it to check.</div>
+</section>
+
+<section>
+<h2><span>16</span>Goal Seek: work backwards from the answer</h2>
+<p>You tell Excel the result you want, and Goal Seek finds the input that gives it.</p>
+<ol><li>Add a sheet named Goal and type:</li></ol>
+<table class="xg" style="width:300px"><tbody><tr><th style="width:30px"></th><th>A</th><th>B</th></tr>
+<tr><th>1</th><td class="l">Price per bag</td><td>500</td></tr>
+<tr><th>2</th><td class="l">Cost per bag</td><td>350</td></tr>
+<tr><th>3</th><td class="l">Bags sold</td><td>40</td></tr>
+<tr><th>4</th><td class="l">Fixed costs</td><td>5000</td></tr>
+<tr><th>5</th><td class="l">Profit</td><td class="l"><code>=(B1-B2)*B3-B4</code></td></tr></tbody></table>
+<div class="ok">You should see B5 = 1000.</div>
+<ol start="2">
+<li>Data tab → What-If Analysis → Goal Seek.</li>
+<li>Set cell: B5. To value: 4000. By changing cell: B3 → OK → OK.</li>
+</ol>
+<div class="ok">You should see B3 change to 60. To make a profit of 4000, you need to sell 60 bags.</div>
+<ol start="4"><li>Try again with To value: 0 (break-even). B3 becomes about 33.33, so you'd need to sell 34 bags. Then set B3 back to 40.</li></ol>
+<div class="tip">The "Set cell" must contain a formula. The "By changing cell" must be a typed number that the formula uses.</div>
+</section>
+
+<section>
+<h2><span>17</span>Protecting and printing</h2>
+<p><b>Protect a sheet but leave input cells open</b></p>
+<ol>
+<li>On Goal, select B1:B4 → Ctrl + 1 → Protection tab → untick Locked → OK.</li>
+<li>Review tab → Protect Sheet → (password is optional) → OK.</li>
+</ol>
+<div class="ok">You should be able to change B1:B4, but typing in B5 or column A shows a message that the cell is protected. To edit everything again: Review → Unprotect Sheet.</div>
+<p><b>Print a report properly</b></p>
+<ol start="3">
+<li>On Sales, Page Layout tab → Print Titles. In "Rows to repeat at top", click row 1 (shows $1:$1).</li>
+<li>In the same box, open the Header/Footer tab → Footer: Page 1 of ? → OK.</li>
+<li>Select A1:I12 → Page Layout → Print Area → Set Print Area. Then Orientation → Landscape.</li>
+<li>Press Ctrl + P to check the preview.</li>
+</ol>
+<div class="tip">Every cell is Locked by default, but locking only works once the sheet is protected. If you set a password, write it down, because Excel can't recover it.</div>
+</section>
+
+<section class="pb">
+<h2>Final project: sales report challenge</h2>
+<p>Use the practice file to answer these. Try each one before looking at the answer key.</p>
+<ol style="line-height:2.1">
+<li>Who sold the most in total, and how much? (Hint: a PivotTable with Salesperson in Rows.) <span class="ln"></span></li>
+<li>What were total sales in February? Check with the PivotTable, then with this formula in Sales P20: <code>=SUMIFS(H2:H11,A2:A11,"&gt;="&amp;DATE(2026,2,1),A2:A11,"&lt;"&amp;DATE(2026,3,1))</code> <span class="ln"></span></li>
+<li>How many bottles were sold in total (quantity)? Use SUMIF. <span class="ln"></span></li>
+<li>What is Ben's average sale amount? Use AVERAGEIF. <span class="ln"></span></li>
+<li>What is the total of Pen sales outside the South region? Use SUMIFS with "&lt;&gt;South". <span class="ln"></span></li>
+<li>Add a Commission column in J: 5% of Amount if Rating is A, otherwise 2%. What is the total commission? <span class="ln"></span></li>
+<li>Use a formula rule to color the rows where Rating is A. How many rows are colored? <span class="ln"></span></li>
+<li>Make a PivotChart of sales by month. Which month was best? <span class="ln"></span></li>
+</ol>
+</section>
+
+<section>
+<h2>Fixing common problems</h2>
+<table><tbody><tr><th style="width:22%">Problem</th><th>Usual cause</th><th style="width:36%">How to fix it</th></tr>
+<tr><td><code class="er">#N/A</code></td><td>The lookup value isn't in the table (typo, extra space, wrong code)</td><td>Check spelling, clean with TRIM, or wrap in IFERROR</td></tr>
+<tr><td>Lookup gives a wrong answer</td><td>VLOOKUP's last part is missing or TRUE (approximate match)</td><td>Always end VLOOKUP with FALSE</td></tr>
+<tr><td>#N/A only after copying</td><td>The lookup range moved when copied</td><td>Lock it with $ or use a named range</td></tr>
+<tr><td><code class="er">#NAME?</code></td><td>A typo, or a function your Excel doesn't have (like XLOOKUP)</td><td>Check spelling, or use VLOOKUP / INDEX + MATCH</td></tr>
+<tr><td><code class="er">#NUM!</code> in DATEDIF</td><td>The start date is later than the end date</td><td>Put the earlier date first</td></tr>
+<tr><td>A date shows as 44166</td><td>The cell has General format</td><td>Home → Number Format → Short Date</td></tr>
+<tr><td>Formula shows as text</td><td>The cell was formatted as Text before typing</td><td>Set format to General, then press F2 and Enter</td></tr>
+<tr><td>PivotTable shows old numbers</td><td>It hasn't been refreshed</td><td>Right-click it → Refresh</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>Keyboard shortcuts for this level</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 16px;font-size:13px">
+<div><kbd>Ctrl + T</kbd> Make a Table</div><div><kbd>Ctrl + E</kbd> Flash Fill</div><div><kbd>F4</kbd> Add $ signs</div>
+<div><kbd>Ctrl + Alt + V</kbd> Paste Special</div><div><kbd>Ctrl + F3</kbd> Name Manager</div><div><kbd>F3</kbd> Paste a name</div>
+<div><kbd>Ctrl + Shift + L</kbd> Filter on/off</div><div><kbd>Alt + ↓</kbd> Open a drop-down</div><div><kbd>Ctrl + 1</kbd> Format Cells</div>
+<div><kbd>Ctrl + `</kbd> Show all formulas</div><div><kbd>Ctrl + Page Down</kbd> Next sheet</div><div><kbd>Ctrl + Page Up</kbd> Previous sheet</div>
+<div><kbd>Ctrl + ↓</kbd> Jump to end of data</div><div><kbd>Ctrl + Shift + ↓</kbd> Select to end of data</div><div><kbd>Alt + F1</kbd> Quick chart</div>
+</div>
+<p style="font-size:12px;color:var(--t2);margin-top:.6rem">The ` key is usually above Tab. On a Mac, most shortcuts use Cmd (⌘) instead of Ctrl, and some are different.</p>
+</section>
+
+<section>
+<h2>Quick quiz</h2>
+<ol style="line-height:2.1">
+<li>In <code>=VLOOKUP(D2,PriceList,3,FALSE)</code>, what does 3 mean? <span class="ln"></span></li>
+<li>What does FALSE mean in VLOOKUP? <span class="ln"></span></li>
+<li>Name a way to look up a value to the left of the search column. <span class="ln"></span></li>
+<li>What does IFERROR do? <span class="ln"></span></li>
+<li>What is the difference between SUMIF and SUMIFS? <span class="ln"></span></li>
+<li>Which function removes extra spaces? <span class="ln"></span></li>
+<li>What is the shortcut to make a Table? <span class="ln"></span></li>
+<li>What is the shortcut for Flash Fill? <span class="ln"></span></li>
+<li>Which tool finds the input needed for a target result? <span class="ln"></span></li>
+<li>What must you do to a PivotTable after the data changes? <span class="ln"></span></li>
+</ol>
+</section>
+
+<section class="pb">
+<h2>Answer key</h2>
+<p><b>Final project</b></p>
+<ol>
+<li>Asha, 5000</li>
+<li>5600</li>
+<li>22 bottles (<code>=SUMIF(F2:F11,"Bottle",E2:E11)</code>)</li>
+<li>1533.33 (<code>=AVERAGEIF(C2:C11,"Ben",H2:H11)</code>)</li>
+<li>2200 (<code>=SUMIFS(H2:H11,F2:F11,"Pen",B2:B11,"&lt;&gt;South")</code>)</li>
+<li>447 (in J2: <code>=IF(I2="A",H2*5%,H2*2%)</code>, then Sum in the total row)</li>
+<li>2 rows (rule <code>=$I2="A"</code>: Ben's 2000 sale and Asha's 2500 sale)</li>
+<li>January, with 6300</li>
+</ol>
+<p><b>Quiz</b></p>
+<ol style="columns:2;column-gap:32px">
+<li>Bring back the value from column 3 of the table</li><li>Exact match only</li><li>XLOOKUP, or INDEX + MATCH</li><li>Shows your own value instead of an error</li><li>SUMIF uses one condition, SUMIFS can use several</li><li>TRIM</li><li>Ctrl + T</li><li>Ctrl + E</li><li>Goal Seek</li><li>Refresh it</li>
+</ol>
+</section>
+</div></body></html>
